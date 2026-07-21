@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Cadastro de Clientes Pro</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+  <section id="tela-login" class="tela-login">
+    <div class="card-login">
+      <h1 class="titulo-login">Cadastro de Clientes</h1>
+      <p class="subtitulo-login">Acesse com seu e-mail e senha cadastrados</p>
+
+      <form id="form-login" class="form-login">
+        <label for="login-email">E-mail</label>
+        <input type="email" id="login-email" placeholder="seuemail@exemplo.com" required>
+
+        <label for="login-senha">Senha</label>
+        <input type="password" id="login-senha" placeholder="Digite sua senha" required>
+
+        <button type="submit" class="btn btn-primario">Entrar</button>
+        <button type="button" id="btn-esqueci-senha" class="btn-link">Esqueci minha senha</button>
+        <p id="login-erro" class="mensagem-erro"></p>
+      </form>
+    </div>
+  </section>
+
+  <div id="app-principal" class="app-principal oculto">
+
+    <header class="cabecalho">
+      <h1 class="logo-app">Clientes<span>DB</span> Pro</h1>
+      <div class="area-usuario">
+        <button id="btn-tema" class="btn btn-secundario" title="Alternar tema">🌙 / ☀️</button>
+        <span id="usuario-logado" class="usuario-logado"></span>
+        <button id="btn-sair" class="btn btn-secundario">Sair</button>
+      </div>
+    </header>
+
+    <main class="conteudo-principal">
+
+      <section class="secao-formulario card">
+        <h2 class="titulo-secao">Dados do Cliente</h2>
+
+        <form id="form-cliente" class="form-cliente">
+          <input type="hidden" id="cliente-id">
+
+          <div class="bloco-foto">
+            <img id="preview-foto" class="preview-foto" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Foto do cliente">
+            <video id="video-webcam" class="video-webcam oculto" autoplay playsinline></video>
+            <canvas id="canvas-foto" class="oculto"></canvas>
+
+            <div class="botoes-foto">
+              <label for="input-arquivo-foto" class="btn btn-secundario btn-arquivo">Escolher Arquivo</label>
+              <input type="file" id="input-arquivo-foto" accept="image/*" class="oculto">
+              <button type="button" id="btn-abrir-camera" class="btn btn-secundario">Abrir Câmera</button>
+              <button type="button" id="btn-capturar-foto" class="btn btn-secundario oculto">Capturar</button>
+            </div>
+          </div>
+
+          <div class="linha-campos">
+            <div class="campo flex-2">
+              <label for="cliente-nome">Nome Completo</label>
+              <input type="text" id="cliente-nome" placeholder="Nome completo do cliente" required>
+            </div>
+            <div class="campo campo-pequeno">
+              <label for="cliente-status">Status</label>
+              <select id="cliente-status" class="select-padrao">
+                <option value="Ativo">Ativo</option>
+                <option value="Inativo">Inativo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label>Tipo de Documento</label>
+            <div class="grupo-botoes-doc">
+              <button type="button" class="btn-doc ativo" data-tipo="CPF">CPF</button>
+              <button type="button" class="btn-doc" data-tipo="RG">RG</button>
+              <button type="button" class="btn-doc" data-tipo="CNH">CNH</button>
+            </div>
+            <input type="hidden" id="cliente-tipo-doc" value="CPF">
+            <input type="text" id="cliente-documento" placeholder="Digite o CPF" required>
+          </div>
+
+          <div class="campo">
+            <label for="cliente-email">E-mail</label>
+            <input type="email" id="cliente-email" placeholder="cliente@exemplo.com" required>
+          </div>
+
+          <div class="linha-campos">
+            <div class="campo campo-pequeno">
+              <label for="cliente-cep">CEP</label>
+              <input type="text" id="cliente-cep" placeholder="00000-000" maxlength="9">
+            </div>
+            <div class="campo campo-pequeno">
+              <label for="cliente-uf">UF</label>
+              <input type="text" id="cliente-uf" placeholder="UF" maxlength="2">
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="cliente-rua">Rua / Avenida</label>
+            <input type="text" id="cliente-rua" placeholder="Preenchido automaticamente pelo CEP">
+          </div>
+
+          <div class="linha-campos">
+            <div class="campo">
+              <label for="cliente-bairro">Bairro</label>
+              <input type="text" id="cliente-bairro" placeholder="Preenchido automaticamente">
+            </div>
+            <div class="campo">
+              <label for="cliente-cidade">Cidade</label>
+              <input type="text" id="cliente-cidade" placeholder="Preenchido automaticamente">
+            </div>
+          </div>
+
+          <div class="linha-campos">
+            <div class="campo campo-pequeno">
+              <label for="cliente-numero">Número</label>
+              <input type="text" id="cliente-numero" placeholder="Nº">
+            </div>
+            <div class="campo">
+              <label for="cliente-complemento">Complemento</label>
+              <input type="text" id="cliente-complemento" placeholder="Apto, bloco, referência...">
+            </div>
+          </div>
+
+          <div class="botoes-acao">
+            <button type="button" id="btn-cadastrar" class="btn btn-primario">Cadastrar</button>
+            <button type="button" id="btn-alterar" class="btn btn-primario" disabled>Alterar</button>
+            <button type="button" id="btn-consultar" class="btn btn-secundario">Consultar</button>
+            <button type="button" id="btn-deletar" class="btn btn-perigo" disabled>Deletar</button>
+            <button type="button" id="btn-limpar" class="btn btn-secundario">Limpar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="secao-relatorios card">
+        <h2 class="titulo-secao">Consulta, Exportação e Relatórios</h2>
+        <div class="linha-campos">
+          <div class="campo">
+            <label for="filtro-nome">Buscar por Nome</label>
+            <input type="text" id="filtro-nome" placeholder="Digite parte do nome">
+          </div>
+          <div class="campo">
+            <label for="filtro-cidade">Cidade</label>
+            <input type="text" id="filtro-cidade" placeholder="Ex: São Paulo">
+          </div>
+          <div class="campo campo-pequeno">
+            <label for="filtro-uf">Estado (UF)</label>
+            <input type="text" id="filtro-uf" placeholder="Ex: SP" maxlength="2">
+          </div>
+        </div>
+        <div class="botoes-acao">
+          <button type="button" id="btn-imprimir-geral" class="btn btn-secundario">Imprimir Geral</button>
+          <button type="button" id="btn-imprimir-cidade" class="btn btn-secundario">Imprimir p/ Cidade</button>
+          <button type="button" id="btn-imprimir-uf" class="btn btn-secundario">Imprimir p/ Estado</button>
+          <button type="button" id="btn-exportar-excel" class="btn btn-sucesso">Exportar Excel (XLSX)</button>
+        </div>
+      </section>
+
+      <section class="secao-lista card">
+        <h2 class="titulo-secao">Clientes Cadastrados</h2>
+        <div class="tabela-scroll">
+          <table class="tabela-clientes">
+            <thead>
+              <tr>
+                <th>Foto</th>
+                <th>Nome</th>
+                <th>Documento</th>
+                <th>E-mail</th>
+                <th>Cidade/UF</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="corpo-tabela-clientes"></tbody>
+          </table>
+        </div>
+
+        <div class="paginacao">
+          <button id="btn-pag-anterior" class="btn btn-secundario" disabled>Anterior</button>
+          <span id="info-paginacao">Página 1</span>
+          <button id="btn-pag-proximo" class="btn btn-secundario">Próximo</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="area-impressao" class="area-impressao"></div>
+
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

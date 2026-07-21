@@ -1,0 +1,403 @@
+/* ===================== RESET E VARIÁVEIS DE TEMA ===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+:root {
+  --cor-primaria: #2563eb;
+  --cor-primaria-escura: #1d4ed8;
+  --cor-perigo: #dc2626;
+  --cor-perigo-escura: #b91c1c;
+  --cor-sucesso: #16a34a;
+  --cor-sucesso-escura: #15803d;
+  --cor-fundo: #f1f5f9;
+  --cor-card: #ffffff;
+  --cor-texto: #1e293b;
+  --cor-subtexto: #64748b;
+  --cor-borda: #cbd5e1;
+  --cor-tabela-cabecalho: #f8fafc;
+}
+
+/* MODO ESCURO */
+body.dark-theme {
+  --cor-fundo: #0f172a;
+  --cor-card: #1e293b;
+  --cor-texto: #f8fafc;
+  --cor-subtexto: #94a3b8;
+  --cor-borda: #334155;
+  --cor-tabela-cabecalho: #334155;
+}
+
+body {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* ===================== TELA DE LOGIN ===================== */
+.tela-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  padding: 20px;
+}
+
+.card-login {
+  background: var(--cor-card);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 380px;
+}
+
+.titulo-login {
+  font-size: 24px;
+  margin-bottom: 6px;
+  color: var(--cor-primaria);
+}
+
+.subtitulo-login {
+  font-size: 14px;
+  color: var(--cor-subtexto);
+  margin-bottom: 24px;
+}
+
+.form-login {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-login label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--cor-primaria);
+  font-size: 13px;
+  cursor: pointer;
+  margin-top: 10px;
+  text-decoration: underline;
+}
+
+.mensagem-erro {
+  color: var(--cor-perigo);
+  font-size: 13px;
+  margin-top: 10px;
+  min-height: 16px;
+}
+
+/* ===================== INPUTS, SELECTS E BOTÕES ===================== */
+input:not([type="hidden"]):not([type="file"]):not([type="checkbox"]):not([type="radio"]),
+.select-padrao {
+  padding: 10px 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  font-size: 14px;
+  width: 100%;
+  outline: none;
+  background-color: var(--cor-card);
+  color: var(--cor-texto);
+}
+
+input:focus, .select-padrao:focus {
+  border-color: var(--cor-primaria);
+}
+
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primario {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+}
+
+.btn-primario:hover:not(:disabled) {
+  background-color: var(--cor-primaria-escura);
+}
+
+.btn-secundario {
+  background-color: var(--cor-borda);
+  color: var(--cor-texto);
+}
+
+.btn-perigo {
+  background-color: var(--cor-perigo);
+  color: #ffffff;
+}
+
+.btn-sucesso {
+  background-color: var(--cor-sucesso);
+  color: #ffffff;
+}
+
+.btn-sucesso:hover:not(:disabled) {
+  background-color: var(--cor-sucesso-escura);
+}
+
+.btn-arquivo {
+  display: inline-block;
+  text-align: center;
+}
+
+/* ===================== CABEÇALHO DA APLICAÇÃO ===================== */
+.cabecalho {
+  background: var(--cor-card);
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo-app {
+  font-size: 20px;
+  color: var(--cor-texto);
+}
+
+.logo-app span {
+  color: var(--cor-primaria);
+}
+
+.area-usuario {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.usuario-logado {
+  font-size: 13px;
+  color: var(--cor-subtexto);
+}
+
+/* ===================== LAYOUT GERAL ===================== */
+.conteudo-principal {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background: var(--cor-card);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.titulo-secao {
+  font-size: 18px;
+  margin-bottom: 16px;
+  color: var(--cor-texto);
+  border-left: 4px solid var(--cor-primaria);
+  padding-left: 10px;
+}
+
+.form-cliente {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.campo label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+.linha-campos {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.campo-pequeno {
+  flex: 0 1 140px;
+}
+
+.flex-2 {
+  flex: 2;
+}
+
+/* ===================== FOTO & WEBCAM ===================== */
+.bloco-foto {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.preview-foto,
+.video-webcam {
+  width: 110px;
+  height: 110px;
+  border-radius: 10px;
+  object-fit: cover;
+  background-color: var(--cor-borda);
+  border: 1px solid var(--cor-borda);
+}
+
+.botoes-foto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ===================== TIPO DE DOCUMENTO ===================== */
+.grupo-botoes-doc {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.btn-doc {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid var(--cor-borda);
+  background: var(--cor-card);
+  color: var(--cor-texto);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-doc.ativo {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  border-color: var(--cor-primaria);
+}
+
+.botoes-acao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ===================== TABELA E PAGINAÇÃO ===================== */
+.tabela-scroll {
+  overflow-x: auto;
+}
+
+.tabela-clientes {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tabela-clientes th,
+.tabela-clientes td {
+  padding: 10px;
+  border-bottom: 1px solid var(--cor-borda);
+  text-align: left;
+}
+
+.tabela-clientes th {
+  background-color: var(--cor-tabela-cabecalho);
+  font-weight: 700;
+}
+
+.tabela-clientes img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 50%;
+  background-color: var(--cor-borda);
+  display: block;
+}
+
+.tag-status {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.tag-status.ativo {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.tag-status.inativo {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.btn-tabela {
+  padding: 6px 10px;
+  font-size: 12px;
+  margin-right: 4px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-tabela.editar { background-color: #fef9c3; color: #854d0e; }
+.btn-tabela.excluir { background-color: #fee2e2; color: #991b1b; }
+.btn-tabela.imprimir { background-color: #dbeafe; color: #1e40af; }
+
+.paginacao {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+/* ===================== IMPRESSÃO ===================== */
+.area-impressao { display: none; }
+
+@media print {
+  body * { visibility: hidden; }
+  .area-impressao, .area-impressao * { visibility: visible; }
+  .area-impressao {
+    display: block;
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; padding: 20px;
+  }
+  .area-impressao table { width: 100%; border-collapse: collapse; }
+  .area-impressao th, .area-impressao td {
+    border: 1px solid #000;
+    padding: 6px; font-size: 12px; vertical-align: middle;
+  }
+  .area-impressao img.foto-relatorio {
+    width: 40px; height: 40px; object-fit: cover;
+    border-radius: 50%; display: block; margin: 0 auto;
+  }
+}
